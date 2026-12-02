@@ -1,0 +1,16 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>RobloxClone</RootNamespace>
+    <AssemblyName>RobloxClone</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>$(NoWarn);CS0108;CS0114;NU1701;NU1702</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Sandboxed Lua interpreter (NuGet). Restored automatically by `dotnet build` / Godot's Build button. -->
+    <PackageReference Include="MoonSharp" Version="2.0.0" />
+  </ItemGroup>
+</Project>
