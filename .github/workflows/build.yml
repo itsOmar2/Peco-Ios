@@ -5,33 +5,44 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
 
-      - name: Download Godot 4.7.2 .NET
-        run: |
-          curl -L -f -o godot.zip https://github.com || curl -L -f -o godot.zip https://tuxfamily.org
-          unzip -q godot.zip
-          mkdir -p "$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable.mono"
-          curl -L -f -o templates.tpz https://github.com || curl -L -f -o templates.tpz https://tuxfamily.org
-          unzip -q templates.tpz -d templates
-          mv templates/templates/* "$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable.mono/"
+      - name: Setup Godot 4.7.2 .NET
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: '4.7.2'
+          use-dotnet: true
+          include-templates: true
+
+      - name: Build .NET project
+        run: dotnet build
 
       - name: Export Xcode Project
         run: |
           mkdir -p build_ios
-          ./Godot_mono.app/Contents/MacOS/Godot --headless --export-release "iOS" build_ios/Peco.ipa
+          godot --headless --export-release "iOS" build_ios/Peco.xcodeproj
 
       - name: Build Unsigned IPA
         run: |
           cd build_ios
-          xcodebuild -project Peco.xcodeproj -scheme Peco -configuration Release -sdk iphoneos -derivedDataPath out CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+          xcodebuild archive \
+            -project Peco.xcodeproj \
+            -scheme Peco \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath out/Peco.xcarchive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_REQUIRED=NO \
+            CODE_SIGN_ALLOWED=NO
+
           mkdir -p Payload
-          cp -r out/Build/Products/Release-iphoneos/Peco.app Payload/
+          cp -r out/Peco.xcarchive/Products/Applications/Peco.app Payload/
           zip -r Peco.ipa Payload
 
       - name: Upload IPA
