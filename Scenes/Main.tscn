@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bbf73o1vmm6cv"]
+
+[ext_resource type="Script" uid="uid://crpfmhi6fynb4" path="res://Scripts/Core/Main.cs" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Launcher.tscn" id="2"]
+
+[node name="Main" type="Node" unique_id=1803637741]
+script = ExtResource("1")
+
+[node name="Launcher" parent="." unique_id=480625732 instance=ExtResource("2")]
