@@ -14,10 +14,10 @@ jobs:
 
       - name: Download Godot 4.7.2 .NET
         run: |
-          curl -L -o godot.zip https://github.com
+          curl -L -f -o godot.zip https://github.com || curl -L -f -o godot.zip https://tuxfamily.org
           unzip -q godot.zip
           mkdir -p "$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable.mono"
-          curl -L -o templates.tpz https://github.com
+          curl -L -f -o templates.tpz https://github.com || curl -L -f -o templates.tpz https://tuxfamily.org
           unzip -q templates.tpz -d templates
           mv templates/templates/* "$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable.mono/"
 
@@ -29,7 +29,7 @@ jobs:
       - name: Build Unsigned IPA
         run: |
           cd build_ios
-          xcodebuild -project Peco.xcodeproj -scheme Peco -configuration Release -sdk iphoneos -derivedDataPath out CODE_SIGN_IDENTITY="" CODE_SIGN_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+          xcodebuild -project Peco.xcodeproj -scheme Peco -configuration Release -sdk iphoneos -derivedDataPath out CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
           mkdir -p Payload
           cp -r out/Build/Products/Release-iphoneos/Peco.app Payload/
           zip -r Peco.ipa Payload
